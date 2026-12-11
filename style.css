@@ -57,7 +57,7 @@ body {
   height: 90px;
   object-fit: contain;
   margin-bottom: 1rem;
-  border-radius: 50%;
+  border-radius: 15%;
   background: white;
   padding: 5px;
 }
