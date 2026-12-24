@@ -2,11 +2,18 @@
 const SUPABASE_URL = 'https://cyekcgabevqltgbtsors.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_kI-jk-xAdKr7OcY0YSRmNg_4siZ375M';
 
-if (!window.dbInstance) {
-  window.dbInstance = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+  console.error('Supabase CDN failed to load');
+} else if (!window.dbInstance) {
+  window.dbInstance = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false
+    }
+  });
 }
-var db = window.dbInstance;
-var supabase = window.dbInstance;
+
+const db = window.dbInstance;
 
 let allCustomers = [];
 let currentFeedbackCategory = 'instore';
