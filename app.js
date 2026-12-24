@@ -1,6 +1,6 @@
 // ==================== SUPABASE CONFIGURATION ====================
-const SUPABASE_URL = 'https://biojkrvccatxvqgujmbg.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_6qAOMcKq6qG4e6qVGlPEDQ_ykuaMo8n';
+const SUPABASE_URL = 'https://cyekcgabevqltgbtsors.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_kI-jk-xAdKr7OcY0YSRmNg_4siZ375M';
 
 if (!window.dbInstance) {
   window.dbInstance = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
